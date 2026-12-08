@@ -39,7 +39,9 @@ jobs:
             cd ~/task-tracker-api
             git pull origin main
             mvn clean package -DskipTests
-            pkill -f "task-tracker-api-0.0.1-SNAPSHOT.jar" || true
+            PID=$(ss -ltnp 'sport = :8081' 2>/dev/null | sed -n 's/.*pid=\([0-9]*\).*/\1/p' | head -1)
+            [ -n "$PID" ] && kill "$PID" || true
+            sleep 2
             DB_URL="${{ secrets.TASK_DB_URL }}" \
             DB_USERNAME="${{ secrets.DB_USERNAME }}" \
             DB_PASSWORD="${{ secrets.DB_PASSWORD }}" \
@@ -47,5 +49,5 @@ jobs:
             AWS_REGION="${{ secrets.AWS_REGION }}" \
             AWS_S3_BUCKET="${{ secrets.AWS_S3_BUCKET }}" \
             nohup java -jar target/task-tracker-api-0.0.1-SNAPSHOT.jar > task-app.log 2>&1 &
-            sleep 5
-            pgrep -af "task-tracker-api-0.0.1-SNAPSHOT.jar" || (echo "App failed to start" && tail -n 50 task-app.log && exit 1)
+            sleep 10
+            pgrep -af "task-tracker-api-0.0.1-SNAPSHOT.jar" || (echo "App failed to start" && tail -n 80 task-app.log && exit 1)
