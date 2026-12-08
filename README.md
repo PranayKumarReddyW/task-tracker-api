@@ -92,6 +92,10 @@ mvn test
 | POST | `/api/tasks/{id}/attachments` | Upload attachment to S3 (multipart `file`) |
 | GET | `/api/tasks/{id}/attachments` | Get task attachments |
 
+## Swagger / OpenAPI
+- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
 ## Sample Create Task Request
 ```json
 {
